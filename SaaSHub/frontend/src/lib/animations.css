@@ -1,0 +1,594 @@
+/* ==========================================================================
+   SaaSHub — HyperFrames Animation Architecture
+   Deterministic | Finite | transform-based | cinematic
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Custom Properties — Animation Control Layer
+   -------------------------------------------------------------------------- */
+:root {
+  /* Core timing */
+  --anim-duration-fast: 300ms;
+  --anim-duration-base: 600ms;
+  --anim-duration-slow: 900ms;
+  --anim-duration-xl: 1200ms;
+
+  /* Easing curves */
+  --anim-easing-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --anim-easing-in: cubic-bezier(0.4, 0, 1, 1);
+  --anim-easing-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --anim-easing-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Stagger system */
+  --anim-stagger-base: 80ms;
+  --anim-stagger-fast: 50ms;
+  --anim-stagger-slow: 120ms;
+
+  /* Transform primitives */
+  --anim-translate-y: 16px;
+  --anim-translate-x: 16px;
+  --anim-scale-from: 0.94;
+  --anim-scale-to: 1;
+  --anim-blur-from: 12px;
+  --anim-blur-to: 0;
+
+  /* Shimmer */
+  --anim-shimmer-speed: 2.2s;
+  --anim-shimmer-opacity-from: 0.3;
+  --anim-shimmer-opacity-to: 0.7;
+}
+
+/* --------------------------------------------------------------------------
+   2. Stagger Generator — CSS Custom Property Based
+   Usage: .stagger-children > * { animation-delay: calc(var(--stagger-i) * 80ms); }
+   -------------------------------------------------------------------------- */
+.stagger-children {
+  --stagger-count: 1;
+}
+
+.stagger-children > * {
+  animation: reveal-up 0.7s var(--anim-easing-out) both;
+  animation-delay: calc(var(--stagger-i, 0) * var(--anim-stagger-base));
+}
+
+.stagger-children > *:nth-child(1)  { --stagger-i: 0; }
+.stagger-children > *:nth-child(2)  { --stagger-i: 1; }
+.stagger-children > *:nth-child(3)  { --stagger-i: 2; }
+.stagger-children > *:nth-child(4)  { --stagger-i: 3; }
+.stagger-children > *:nth-child(5)  { --stagger-i: 4; }
+.stagger-children > *:nth-child(6)  { --stagger-i: 5; }
+.stagger-children > *:nth-child(7)  { --stagger-i: 6; }
+.stagger-children > *:nth-child(8)  { --stagger-i: 7; }
+.stagger-children > *:nth-child(9)  { --stagger-i: 8; }
+.stagger-children > *:nth-child(10) { --stagger-i: 9; }
+
+/* Fast stagger variant */
+.stagger-fast > * {
+  animation-delay: calc(var(--stagger-i, 0) * var(--anim-stagger-fast));
+}
+
+/* Slow stagger variant */
+.stagger-slow > * {
+  animation-delay: calc(var(--stagger-i, 0) * var(--anim-stagger-slow));
+}
+
+/* --------------------------------------------------------------------------
+   3. Reveal Animation Classes — Deterministic, finite, fill-mode: both
+   -------------------------------------------------------------------------- */
+
+/* Base reveal — all use transform + opacity, fill-mode: both */
+.anim-reveal-up {
+  animation: reveal-up var(--anim-duration-base) var(--anim-easing-out) both;
+}
+
+.anim-reveal-down {
+  animation: reveal-down var(--anim-duration-base) var(--anim-easing-out) both;
+}
+
+.anim-reveal-left {
+  animation: reveal-left var(--anim-duration-base) var(--anim-easing-out) both;
+}
+
+.anim-reveal-right {
+  animation: reveal-right var(--anim-duration-base) var(--anim-easing-out) both;
+}
+
+.anim-reveal-scale {
+  animation: reveal-scale var(--anim-duration-slow) var(--anim-easing-out) both;
+}
+
+.anim-reveal-blur {
+  animation: reveal-blur var(--anim-duration-slow) var(--anim-easing-out) both;
+}
+
+/* Delay modifiers */
+.anim-delay-100  { animation-delay: 100ms !important; }
+.anim-delay-200  { animation-delay: 200ms !important; }
+.anim-delay-300  { animation-delay: 300ms !important; }
+.anim-delay-400  { animation-delay: 400ms !important; }
+.anim-delay-500  { animation-delay: 500ms !important; }
+.anim-delay-600  { animation-delay: 600ms !important; }
+.anim-delay-700  { animation-delay: 700ms !important; }
+.anim-delay-800  { animation-delay: 800ms !important; }
+.anim-delay-1000 { animation-delay: 1000ms !important; }
+
+/* Duration modifiers */
+.anim-duration-fast { animation-duration: var(--anim-duration-fast) !important; }
+.anim-duration-base { animation-duration: var(--anim-duration-base) !important; }
+.anim-duration-slow { animation-duration: var(--anim-duration-slow) !important; }
+.anim-duration-xl   { animation-duration: var(--anim-duration-xl) !important; }
+
+/* --------------------------------------------------------------------------
+   4. Shimmer & Skeleton System
+   -------------------------------------------------------------------------- */
+
+/* Base shimmer bar — for loading states */
+.anim-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.02) 25%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.02) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer var(--anim-shimmer-speed) var(--anim-easing-smooth) both;
+}
+
+/* Skeleton block — pulsing opacity */
+.anim-skeleton {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  animation: skeleton-pulse 1.5s ease-in-out both;
+}
+
+/* Skeleton with wave sweep */
+.anim-skeleton-wave {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.06) 40%,
+    rgba(255, 255, 255, 0.03) 80%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-wave 2s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Shimmer text line — mimics text loading */
+.anim-shimmer-text {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.07) 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Dashboard metric skeleton */
+.anim-metric-skeleton {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  animation: skeleton-pulse 1.8s ease-in-out both;
+  position: relative;
+  overflow: hidden;
+}
+
+.anim-metric-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* --------------------------------------------------------------------------
+   5. Ambient Decorative Effects
+   -------------------------------------------------------------------------- */
+
+/* Floating gradient orb */
+.anim-float-orb {
+  animation: ambient-float 4s var(--anim-easing-smooth) both;
+}
+
+.anim-float-orb-slow {
+  animation: ambient-float 6s var(--anim-easing-smooth) both;
+}
+
+/* Drifting element — subtle positional wander */
+.anim-drift {
+  animation: ambient-drift 5s var(--anim-easing-smooth) both;
+}
+
+/* Glow pulse — for accent elements */
+.anim-glow-pulse {
+  animation: ambient-glow-pulse 2.5s var(--anim-easing-smooth) both;
+}
+
+/* Expanding ring — for notification indicators */
+.anim-ring-expand {
+  animation: ambient-ring-expand 2s cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+/* Floating gradient background */
+.anim-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s var(--anim-easing-smooth) both;
+}
+
+.anim-gradient-shift-slow {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s var(--anim-easing-smooth) both;
+}
+
+/* Hero section glow */
+.anim-hero-glow {
+  animation: hero-glow 4s var(--anim-easing-smooth) both;
+}
+
+/* Particle-style floating element */
+.anim-particle {
+  animation: particle-float 3s var(--anim-easing-smooth) both;
+}
+
+.anim-particle-slow {
+  animation: particle-float 5s var(--anim-easing-smooth) both;
+}
+
+/* --------------------------------------------------------------------------
+   6. Interactive Transitions
+   -------------------------------------------------------------------------- */
+
+/* Card hover lift */
+.anim-card-lift {
+  transition: transform 0.35s var(--anim-easing-out),
+              box-shadow 0.35s var(--anim-easing-out),
+              border-color 0.35s var(--anim-easing-out);
+}
+
+.anim-card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.44),
+              0 0 0 1px rgba(255, 255, 255, 0.06);
+  border-color: rgba(109, 94, 247, 0.2);
+}
+
+/* Sidebar reveal */
+.anim-sidebar-reveal {
+  animation: sidebar-reveal 0.5s var(--anim-easing-out) both;
+}
+
+/* Modal entrance */
+.anim-modal-enter {
+  animation: modal-enter 0.4s var(--anim-easing-out) both;
+}
+
+/* Toast notifications */
+.anim-toast-enter {
+  animation: toast-enter 0.45s var(--anim-easing-out) both;
+}
+
+.anim-toast-exit {
+  animation: toast-exit 0.3s var(--anim-easing-in) both;
+}
+
+/* Analytics bar chart grow */
+.anim-analytics-bar {
+  transform-origin: bottom;
+  animation: analytics-bar 1.2s var(--anim-easing-out) both;
+}
+
+.anim-analytics-bar-stagger {
+  transform-origin: bottom;
+  animation: analytics-bar 1.2s var(--anim-easing-out) both;
+  animation-delay: calc(var(--stagger-i, 0) * var(--anim-stagger-base));
+}
+
+/* --------------------------------------------------------------------------
+   7. Scroll-Triggered Reveal (Intersection Observer compatible)
+   Usage: <div class="anim-on-visible anim-reveal-up">
+   -------------------------------------------------------------------------- */
+.anim-on-visible {
+  opacity: 0;
+}
+
+.anim-on-visible.anim-visible {
+  animation: reveal-up var(--anim-duration-base) var(--anim-easing-out) both;
+}
+
+/* --------------------------------------------------------------------------
+   8. Border Trail Effect
+   -------------------------------------------------------------------------- */
+@property --border-pos {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+.anim-border-trail {
+  position: relative;
+}
+
+.anim-border-trail::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg at var(--border-pos) 50%,
+    transparent 0%,
+    rgba(109, 94, 247, 0.3) 50%,
+    transparent 100%
+  );
+  animation: border-trail 2s linear both;
+  pointer-events: none;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  padding: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Loading Sequence — Staggered Page Entry
+   Usage: <div class="page-load-sequence">
+   -------------------------------------------------------------------------- */
+.page-load-sequence {
+  opacity: 0;
+  animation: reveal-up 0.7s var(--anim-easing-out) 0.1s both;
+}
+
+.page-load-sequence > *:nth-child(1) { animation-delay: 0.1s; }
+.page-load-sequence > *:nth-child(2) { animation-delay: 0.18s; }
+.page-load-sequence > *:nth-child(3) { animation-delay: 0.26s; }
+.page-load-sequence > *:nth-child(4) { animation-delay: 0.34s; }
+.page-load-sequence > *:nth-child(5) { animation-delay: 0.42s; }
+.page-load-sequence > *:nth-child(6) { animation-delay: 0.5s; }
+
+/* --------------------------------------------------------------------------
+   10. Dashboard Analytics Shimmer Bars
+   -------------------------------------------------------------------------- */
+.anim-analytics-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.anim-analytics-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(109, 94, 247, 0.08) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s cubic-bezier(0.4, 0, 0.2, 1) both;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   11. Ambient Pulse Rings
+   -------------------------------------------------------------------------- */
+.anim-pulse-ring {
+  position: relative;
+}
+
+.anim-pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1px solid rgba(109, 94, 247, 0.15);
+  animation: ambient-ring-expand 2s cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+.anim-pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  border: 1px solid rgba(109, 94, 247, 0.08);
+  animation: ambient-ring-expand 2s cubic-bezier(0, 0, 0.2, 1) 0.3s both;
+}
+
+/* --------------------------------------------------------------------------
+   12. Floating Gradients Premium
+   -------------------------------------------------------------------------- */
+.floating-gradient {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.floating-gradient-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(109, 94, 247, 0.12), transparent 70%);
+  animation: ambient-float 6s var(--anim-easing-smooth) both;
+  top: -20%;
+  right: -10%;
+}
+
+.floating-gradient-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0, 216, 211, 0.08), transparent 70%);
+  animation: ambient-float 8s var(--anim-easing-smooth) 0.5s both;
+  bottom: -10%;
+  left: -5%;
+}
+
+.floating-gradient-3 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.06), transparent 70%);
+  animation: ambient-drift 7s var(--anim-easing-smooth) 1s both;
+  top: 40%;
+  left: 20%;
+}
+
+/* --------------------------------------------------------------------------
+   13. Smooth Scroll — Global
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* --------------------------------------------------------------------------
+   14. Enhanced Hover Effects
+   -------------------------------------------------------------------------- */
+.anim-hover-glow {
+  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.anim-hover-glow:hover {
+  box-shadow: 0 0 20px -4px rgba(124, 92, 191, 0.25),
+              0 0 40px -8px rgba(124, 92, 191, 0.1);
+  border-color: rgba(124, 92, 191, 0.3);
+}
+
+.anim-hover-lift {
+  transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1),
+              box-shadow 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.anim-hover-lift:hover {
+  transform: translateY(-4px) scale(1.01);
+}
+
+.anim-hover-bright {
+  transition: filter 0.3s ease;
+}
+
+.anim-hover-bright:hover {
+  filter: brightness(1.15);
+}
+
+/* --------------------------------------------------------------------------
+   15. Floating Gradient Orbs (Page-Level)
+   -------------------------------------------------------------------------- */
+.floating-gradients {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-gradients .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+}
+
+.floating-gradients .orb-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(124, 92, 191, 0.08), transparent 70%);
+  top: -10%;
+  right: -5%;
+  animation: ambient-float 7s ease-in-out infinite;
+}
+
+.floating-gradients .orb-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(6, 214, 160, 0.06), transparent 70%);
+  bottom: -5%;
+  left: -5%;
+  animation: ambient-float 9s ease-in-out 1s infinite;
+}
+
+.floating-gradients .orb-3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(255, 209, 102, 0.05), transparent 70%);
+  top: 40%;
+  left: 50%;
+  animation: ambient-drift 8s ease-in-out 2s infinite;
+}
+
+/* --------------------------------------------------------------------------
+   16. Interactive Card Press
+   -------------------------------------------------------------------------- */
+.anim-press {
+  transition: transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.anim-press:active {
+  transform: scale(0.97);
+}
+
+/* --------------------------------------------------------------------------
+   17. Notification Dot Pulse
+   -------------------------------------------------------------------------- */
+.anim-notification-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef476f;
+  animation: notification-pulse 2s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   18. Sparkline Draw Animation
+   -------------------------------------------------------------------------- */
+.analytics-sparkline {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: sparkline-draw 1.5s ease-out forwards;
+}
+
+/* --------------------------------------------------------------------------
+   19. Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes notification-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.3); }
+}
+
+@keyframes sparkline-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes skeleton-wave {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Utility: Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .anim-on-visible {
+    opacity: 1;
+  }
+}

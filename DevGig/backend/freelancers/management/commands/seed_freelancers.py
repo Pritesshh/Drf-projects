@@ -1,0 +1,353 @@
+from django.core.management.base import BaseCommand
+from django.contrib.auth import get_user_model
+from freelancers.models import FreelancerProfile
+
+User = get_user_model()
+
+freelancers = [
+    {
+        "username": "aravind_krishnan",
+        "first_name": "Aravind",
+        "last_name": "Krishnan",
+        "role": "frontend developer",
+        "bio": "Crafting pixel-perfect UIs with React and TypeScript. 5+ years of turning designs into responsive, accessible interfaces.",
+        "skills": ["React", "TypeScript", "Next.js", "Tailwind CSS", "Framer Motion"],
+        "hourly_rate": 45,
+        "rating": 4.8,
+    },
+    {
+        "username": "priya_sharma",
+        "first_name": "Priya",
+        "last_name": "Sharma",
+        "role": "backend developer",
+        "bio": "Building scalable APIs and microservices with Django and Node.js. Passionate about clean architecture and performance.",
+        "skills": ["Django", "Node.js", "PostgreSQL", "Redis", "Docker"],
+        "hourly_rate": 50,
+        "rating": 4.7,
+    },
+    {
+        "username": "rahul_verma",
+        "first_name": "Rahul",
+        "last_name": "Verma",
+        "role": "full stack developer",
+        "bio": "Full stack developer specializing in React + Django stacks. I build complete web applications from database to deployment.",
+        "skills": ["React", "Django", "PostgreSQL", "AWS", "Docker"],
+        "hourly_rate": 55,
+        "rating": 4.9,
+    },
+    {
+        "username": "ananya_patel",
+        "first_name": "Ananya",
+        "last_name": "Patel",
+        "role": "ui ux designer",
+        "bio": "Designing intuitive, human-centered digital experiences. Expert in Figma, prototyping, and design systems.",
+        "skills": ["Figma", "UI Design", "UX Research", "Prototyping", "Design Systems"],
+        "hourly_rate": 40,
+        "rating": 4.6,
+    },
+    {
+        "username": "vikram_reddy",
+        "first_name": "Vikram",
+        "last_name": "Reddy",
+        "role": "video editor",
+        "bio": "Professional video editor with 7+ years in short-form content, corporate films, and YouTube productions.",
+        "skills": ["Premiere Pro", "After Effects", "DaVinci Resolve", "Color Grading", "Motion Graphics"],
+        "hourly_rate": 35,
+        "rating": 4.5,
+    },
+    {
+        "username": "sneha_deshpande",
+        "first_name": "Sneha",
+        "last_name": "Deshpande",
+        "role": "python developer",
+        "bio": "Python developer focused on data processing, automation, and backend services. Love working with FastAPI and Pandas.",
+        "skills": ["Python", "FastAPI", "Pandas", "NumPy", "Celery"],
+        "hourly_rate": 42,
+        "rating": 4.4,
+    },
+    {
+        "username": "arjun_nair",
+        "first_name": "Arjun",
+        "last_name": "Nair",
+        "role": "react developer",
+        "bio": "React specialist building high-performance SPAs and design systems. Contributor to open source React libraries.",
+        "skills": ["React", "Redux", "React Query", "Jest", "Webpack"],
+        "hourly_rate": 48,
+        "rating": 4.8,
+    },
+    {
+        "username": "kavya_iyer",
+        "first_name": "Kavya",
+        "last_name": "Iyer",
+        "role": "django developer",
+        "bio": "Django expert with deep experience in REST frameworks, ORM optimization, and production deployments.",
+        "skills": ["Django", "DRF", "PostgreSQL", "Celery", "Gunicorn"],
+        "hourly_rate": 50,
+        "rating": 4.7,
+    },
+    {
+        "username": "rohan_joshi",
+        "first_name": "Rohan",
+        "last_name": "Joshi",
+        "role": "mobile app developer",
+        "bio": "Building cross-platform mobile apps with React Native and Flutter. Published 12 apps on Play Store and App Store.",
+        "skills": ["React Native", "Flutter", "Firebase", "Expo", "App Store Connect"],
+        "hourly_rate": 52,
+        "rating": 4.6,
+    },
+    {
+        "username": "ishita_gupta",
+        "first_name": "Ishita",
+        "last_name": "Gupta",
+        "role": "graphic designer",
+        "bio": "Visual designer creating brand identities, social media graphics, and print materials with a modern aesthetic.",
+        "skills": ["Photoshop", "Illustrator", "InDesign", "Brand Identity", "Typography"],
+        "hourly_rate": 30,
+        "rating": 4.3,
+    },
+    {
+        "username": "siddharth_mishra",
+        "first_name": "Siddharth",
+        "last_name": "Mishra",
+        "role": "frontend developer",
+        "bio": "Frontend architect specializing in large-scale React applications with Micro Frontends and Module Federation.",
+        "skills": ["React", "Micro Frontends", "Module Federation", "Storybook", "Cypress"],
+        "hourly_rate": 55,
+        "rating": 4.9,
+    },
+    {
+        "username": "deepika_rao",
+        "first_name": "Deepika",
+        "last_name": "Rao",
+        "role": "backend developer",
+        "bio": "Backend engineer building high-throughput systems with Go and Python. Experienced in distributed systems.",
+        "skills": ["Go", "Python", "Kafka", "MongoDB", "Kubernetes"],
+        "hourly_rate": 58,
+        "rating": 4.8,
+    },
+    {
+        "username": "manoj_tiwari",
+        "first_name": "Manoj",
+        "last_name": "Tiwari",
+        "role": "full stack developer",
+        "bio": "Full stack developer with a focus on Vue.js and Laravel. Building SaaS products for 6+ years.",
+        "skills": ["Vue.js", "Laravel", "MySQL", "Tailwind CSS", "Forge"],
+        "hourly_rate": 45,
+        "rating": 4.5,
+    },
+    {
+        "username": "nikita_singh",
+        "first_name": "Nikita",
+        "last_name": "Singh",
+        "role": "ui ux designer",
+        "bio": "UX designer with a knack for simplifying complex workflows. Experienced in fintech and edtech products.",
+        "skills": ["Figma", "User Flows", "Wireframing", "Usability Testing", "Interaction Design"],
+        "hourly_rate": 42,
+        "rating": 4.6,
+    },
+    {
+        "username": "karthik_subramanian",
+        "first_name": "Karthik",
+        "last_name": "Subramanian",
+        "role": "video editor",
+        "bio": "Cinematic video editor specializing in wedding films, music videos, and commercial advertisements.",
+        "skills": ["Premiere Pro", "Final Cut Pro", "Color Grading", "Sound Design", "Cinematography"],
+        "hourly_rate": 38,
+        "rating": 4.7,
+    },
+    {
+        "username": "pooja_choudhary",
+        "first_name": "Pooja",
+        "last_name": "Choudhary",
+        "role": "python developer",
+        "bio": "Python developer specializing in machine learning pipelines and data visualization dashboards.",
+        "skills": ["Python", "TensorFlow", "Scikit-learn", "Matplotlib", "Jupyter"],
+        "hourly_rate": 48,
+        "rating": 4.5,
+    },
+    {
+        "username": "harsh_mehta",
+        "first_name": "Harsh",
+        "last_name": "Mehta",
+        "role": "react developer",
+        "bio": "Building real-time collaborative apps with React, WebSockets, and CRDTs. Open source enthusiast.",
+        "skills": ["React", "WebSockets", "Node.js", "Socket.io", "Yjs"],
+        "hourly_rate": 50,
+        "rating": 4.6,
+    },
+    {
+        "username": "neha_varadkar",
+        "first_name": "Neha",
+        "last_name": "Varadkar",
+        "role": "django developer",
+        "bio": "Django backend developer building e-commerce platforms and booking systems with Stripe integration.",
+        "skills": ["Django", "DRF", "Stripe", "Celery", "Docker"],
+        "hourly_rate": 44,
+        "rating": 4.4,
+    },
+    {
+        "username": "aditya_kulkarni",
+        "first_name": "Aditya",
+        "last_name": "Kulkarni",
+        "role": "mobile app developer",
+        "bio": "Native Android and iOS developer with Kotlin and Swift. Building high-performance consumer apps.",
+        "skills": ["Kotlin", "Swift", "Jetpack Compose", "SwiftUI", "SQLite"],
+        "hourly_rate": 56,
+        "rating": 4.8,
+    },
+    {
+        "username": "shruti_agarwal",
+        "first_name": "Shruti",
+        "last_name": "Agarwal",
+        "role": "graphic designer",
+        "bio": "Creative graphic designer specializing in packaging design, social media campaigns, and brand guidelines.",
+        "skills": ["Illustrator", "Photoshop", "After Effects", "Branding", "Packaging Design"],
+        "hourly_rate": 32,
+        "rating": 4.4,
+    },
+    {
+        "username": "dinesh_shetty",
+        "first_name": "Dinesh",
+        "last_name": "Shetty",
+        "role": "frontend developer",
+        "bio": "Frontend developer passionate about animation and interactive web experiences using GSAP and Three.js.",
+        "skills": ["React", "GSAP", "Three.js", "CSS Animations", "WebGL"],
+        "hourly_rate": 47,
+        "rating": 4.7,
+    },
+    {
+        "username": "tanya_kapoor",
+        "first_name": "Tanya",
+        "last_name": "Kapoor",
+        "role": "backend developer",
+        "bio": "Backend developer building secure, compliant APIs for healthcare and fintech domains.",
+        "skills": ["Django", "FastAPI", "PostgreSQL", "HIPAA", "OAuth"],
+        "hourly_rate": 52,
+        "rating": 4.6,
+    },
+    {
+        "username": "pranav_gokhale",
+        "first_name": "Pranav",
+        "last_name": "Gokhale",
+        "role": "full stack developer",
+        "bio": "Building end-to-end products with Next.js and Django. Experienced in startup environments from idea to launch.",
+        "skills": ["Next.js", "Django", "TypeScript", "AWS", "PostgreSQL"],
+        "hourly_rate": 53,
+        "rating": 4.8,
+    },
+    {
+        "username": "ritika_bhatt",
+        "first_name": "Ritika",
+        "last_name": "Bhatt",
+        "role": "ui ux designer",
+        "bio": "Product designer who bridges design and engineering. Skilled in design tokens and component libraries.",
+        "skills": ["Figma", "Design Tokens", "Storybook", "Framer", "Prototyping"],
+        "hourly_rate": 45,
+        "rating": 4.7,
+    },
+    {
+        "username": "amit_sawant",
+        "first_name": "Amit",
+        "last_name": "Sawant",
+        "role": "video editor",
+        "bio": "Short-form video editor for Instagram Reels, YouTube Shorts, and TikTok. Trend-aware and fast turnaround.",
+        "skills": ["Premiere Pro", "After Effects", "CapCut", "Motion Graphics", "Audio Mixing"],
+        "hourly_rate": 28,
+        "rating": 4.3,
+    },
+    {
+        "username": "maya_pillai",
+        "first_name": "Maya",
+        "last_name": "Pillai",
+        "role": "python developer",
+        "bio": "Python developer focused on web scraping, ETL pipelines, and API integrations for data-driven products.",
+        "skills": ["Python", "Scrapy", "Beautiful Soup", "Airflow", "Selenium"],
+        "hourly_rate": 40,
+        "rating": 4.5,
+    },
+    {
+        "username": "sahil_ghosh",
+        "first_name": "Sahil",
+        "last_name": "Ghosh",
+        "role": "react developer",
+        "bio": "Building component-driven UIs with React, Radix UI, and accessibility-first principles. WCAG certified.",
+        "skills": ["React", "Radix UI", "Accessibility", "Vitest", "Tailwind CSS"],
+        "hourly_rate": 46,
+        "rating": 4.6,
+    },
+    {
+        "username": "divya_malhotra",
+        "first_name": "Divya",
+        "last_name": "Malhotra",
+        "role": "django developer",
+        "bio": "Django developer building real-time dashboards and analytics platforms with Channels and WebSockets.",
+        "skills": ["Django", "Channels", "Redis", "WebSockets", "GraphQL"],
+        "hourly_rate": 48,
+        "rating": 4.5,
+    },
+    {
+        "username": "akash_thakur",
+        "first_name": "Akash",
+        "last_name": "Thakur",
+        "role": "mobile app developer",
+        "bio": "Flutter developer building beautiful cross-platform apps with clean architecture and Bloc pattern.",
+        "skills": ["Flutter", "Dart", "Bloc", "Firebase", "Hive"],
+        "hourly_rate": 44,
+        "rating": 4.4,
+    },
+    {
+        "username": "swati_bose",
+        "first_name": "Swati",
+        "last_name": "Bose",
+        "role": "graphic designer",
+        "bio": "Illustrator and graphic designer creating custom vector art, icon sets, and visual narratives for brands.",
+        "skills": ["Illustrator", "Procreate", "Photoshop", "Icon Design", "Illustration"],
+        "hourly_rate": 34,
+        "rating": 4.6,
+    },
+]
+
+
+class Command(BaseCommand):
+    help = 'Seed 30 dummy freelancer profiles with Indian names'
+
+    def handle(self, *args, **options):
+        created = 0
+        for data in freelancers:
+            username = data.pop("username")
+            first_name = data.pop("first_name")
+            last_name = data.pop("last_name")
+            role = data.pop("role")
+            bio = data.pop("bio")
+            skills = data.pop("skills")
+            hourly_rate = data.pop("hourly_rate")
+            rating = data.pop("rating")
+
+            user, user_created = User.objects.get_or_create(
+                username=username,
+                defaults={
+                    "first_name": first_name,
+                    "last_name": last_name,
+                    "role": "freelancer",
+                    "email": f"{username}@example.com",
+                },
+            )
+            if user_created:
+                user.set_password("password123")
+                user.save()
+
+            profile, profile_created = FreelancerProfile.objects.get_or_create(
+                user=user,
+                defaults={
+                    "bio": bio,
+                    "skills": skills,
+                    "hourly_rate": hourly_rate,
+                    "rating": rating,
+                    "is_visible": True,
+                    "is_verified": True if rating >= 4.7 else False,
+                },
+            )
+            if profile_created:
+                created += 1
+
+        self.stdout.write(self.style.SUCCESS(f"Created {created} freelancer profiles"))
